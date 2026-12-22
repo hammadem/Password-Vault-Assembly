@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+assembly/*.o
+assembly/*.bin
+data/*.bin
+data/*.tmp
+backend/vault_data.json

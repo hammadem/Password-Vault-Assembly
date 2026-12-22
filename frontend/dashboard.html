@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Vault | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            🔐 <span>Password Vault</span>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <button class="nav-btn active" data-section="overview">
+            ◫ Dashboard
+        </button>
+
+        <button class="nav-btn" data-section="add">
+            ＋ Add Account
+        </button>
+
+        <button class="nav-btn" data-section="vault">
+            ◉ Saved Credentials
+        </button>
+
+        <button class="nav-btn" data-section="security">
+            ◈ Encryption Details
+        </button>
+
+        <button class="nav-btn" data-section="team">
+            ♧ Project Team
+        </button>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-btn">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p class="subtitle">Manage your encrypted credentials</p>
+            </div>
+
+            <div class="user-status">
+                <span class="status-dot"></span>
+                Vault Unlocked
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="page-section">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="small-label">8086 ASSEMBLY PROJECT</span>
+
+                    <h1>Welcome to Password Vault</h1>
+
+                    <p>
+                        Demonstrate account storage and retrieval
+                        using XOR and rotation cipher operations.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">🔐</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Accounts</span>
+                    <h2 id="totalAccounts">0</h2>
+                    <small>Saved credentials</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Vault Capacity</span>
+                    <h2>5</h2>
+                    <small>Maximum entries</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Encryption</span>
+                    <h2>XOR + ROL</h2>
+                    <small>8-bit cipher</small>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h3>Quick Actions</h3>
+
+                <div class="action-grid">
+
+                    <button class="action-btn" data-section="add">
+                        <span>＋</span>
+                        <strong>Add Account</strong>
+                        <small>Save new credentials</small>
+                    </button>
+
+                    <button class="action-btn" data-section="vault">
+                        <span>◉</span>
+                        <strong>View Credentials</strong>
+                        <small>Access saved accounts</small>
+                    </button>
+
+                    <button class="action-btn" data-section="security">
+                        <span>◈</span>
+                        <strong>Encryption</strong>
+                        <small>Understand cipher logic</small>
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD ACCOUNT -->
+
+        <section id="add" class="page-section hidden">
+
+            <div class="content-card form-card">
+
+                <h2>Add New Account</h2>
+
+                <p class="subtitle">
+                    Enter account details to encrypt and save them.
+                </p>
+
+                <form id="addForm">
+
+                    <label for="accountName">Account Name</label>
+
+                    <input
+                        type="text"
+                        id="accountName"
+                        placeholder="Example: Gmail"
+                        maxlength="10"
+                        required
+                    >
+
+                    <small>1–10 printable ASCII characters</small>
+
+                    <label for="accountPassword">Account Password</label>
+
+                    <input
+                        type="password"
+                        id="accountPassword"
+                        placeholder="Enter account password"
+                        maxlength="10"
+                        required
+                    >
+
+                    <small>1–10 printable ASCII characters</small>
+
+                    <button type="submit">
+                        Encrypt & Save
+                    </button>
+
+                </form>
+
+                <div id="addMessage" class="message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVED CREDENTIALS -->
+
+        <section id="vault" class="page-section hidden">
+
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Saved Credentials</h2>
+                        <p class="subtitle">
+                            Your stored encrypted records
+                        </p>
+                    </div>
+
+                    <button id="refreshButton" class="secondary-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Account</th>
+                                <th>Password</th>
+                                <th>Cipher Data</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="entriesTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="vaultMessage" class="message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENCRYPTION DETAILS -->
+
+        <section id="security" class="page-section hidden">
+
+            <div class="content-card">
+
+                <h2>8086 Encryption Algorithm</h2>
+
+                <p class="subtitle">
+                    The 8086 binary performs this algorithm. XOR and rotation are reversible educational obfuscation, not secure encryption. Use only dummy credentials.
+                </p>
+
+                <div class="algorithm-step">
+                    <span>01</span>
+                    <div>
+                        <strong>Original Password</strong>
+                        <p>Take each character from the password.</p>
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <span>02</span>
+                    <div>
+                        <strong>XOR Operation</strong>
+                        <p>Perform XOR with encryption key 5Ah.</p>
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <span>03</span>
+                    <div>
+                        <strong>Rotate Left (ROL)</strong>
+                        <p>Rotate each 8-bit result left by 3 bits.</p>
+                    </div>
+                </div>
+
+                <div class="algorithm-step">
+                    <span>04</span>
+                    <div>
+                        <strong>Store Cipher Data</strong>
+                        <p>Store encrypted byte values in the vault.</p>
+                    </div>
+                </div>
+
+                <div class="algorithm-note">
+                    Decryption reverses these operations:
+                    ROR 3 followed by XOR 5Ah.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEAM -->
+
+        <section id="team" class="page-section hidden">
+
+            <div class="content-card">
+
+                <h2>Project Development Team</h2>
+
+                <p class="subtitle">
+                    Three-member academic project team
+                </p>
+
+                <div class="team-grid">
+
+                    <div class="team-card">
+                        <div class="team-avatar">M1</div>
+                        <h3>Mustafa Zafar</h3>
+                        <p>Member 1 · FA24-BSE-024</p>
+                        <small>Assembly & Project Logic</small>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">M2</div>
+                        <h3>Salman Farooq</h3>
+                        <p>Member 2 · FA24-BSE-026</p>
+                        <small>Backend & Integration</small>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">M3</div>
+                        <h3>Hammad Ahmed</h3>
+                        <p>Member 3 · FA24-BSE-020</p>
+                        <small>Frontend & Testing</small>
+                    </div>
+
+                </div>
+
+                <p class="team-note">
+                    Computer Organization and Assembly Language (COAL) ·
+                    COMSATS University Islamabad, Wah Campus
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            8086 Password Vault | Assembly Language Project
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

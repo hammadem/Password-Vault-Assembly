@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>8086 Password Vault | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-card">
+
+        <div class="brand-icon">🔐</div>
+
+        <h1>Password Vault</h1>
+
+        <p class="subtitle">
+            8086 Assembly Encryption System
+        </p>
+
+        <div class="security-label">
+            <span class="status-dot"></span>
+            8086 DEMO AUTHENTICATION
+        </div>
+
+        <form id="loginForm">
+
+            <label for="masterPassword">
+                Master Password
+            </label>
+
+            <input
+                type="password"
+                id="masterPassword"
+                placeholder="Enter master password"
+                maxlength="30"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" id="loginButton">
+                Unlock Vault →
+            </button>
+
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div class="attempt-info" id="attemptInfo">
+            3 login attempts available
+        </div>
+
+        <div class="login-footer">
+            <p>Educational demo — do not store real passwords</p>
+            <p>Academic Group Project</p>
+            <p>COAL · COMSATS University Islamabad, Wah Campus</p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
